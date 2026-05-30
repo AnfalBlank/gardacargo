@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand surfaces */
+  --color-canvas: #f3f0ee;
+  --color-canvas-lifted: #fcfbfa;
+  --color-bone: #f4f4f4;
+  --color-ink: #141413;
+  --color-charcoal: #262627;
+  --color-slate: #696969;
+  --color-granite: #555555;
+  --color-graphite: #565656;
+  --color-dust: #d1cdc7;
+  --color-whisper: #e8e2da;
+
+  /* Brand signal */
+  --color-signal: #cf4500;
+  --color-signal-light: #f37338;
+  --color-clay: #9a3a0a;
+
+  /* Garda Cargo accents (a touch of premium air freight blue) */
+  --color-navy: #0b1c3d;
+  --color-electric: #2a6df4;
+  --color-cyan: #34d6e6;
+
+  /* Link */
+  --color-link: #3860be;
+
+  /* Typography */
+  --font-sans: var(--font-sofia), "Sofia Sans", "Inter", system-ui, sans-serif;
+  --font-display: var(--font-sofia), "Sofia Sans", "Inter", system-ui, sans-serif;
+
+  /* Custom radii */
+  --radius-pill: 999px;
+  --radius-stadium: 40px;
+  --radius-cta: 20px;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Editorial display */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-signal-light);
+  display: inline-block;
+}
+
+/* Watermark headline (cream-on-cream layered text) */
+.watermark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-whisper);
+  pointer-events: none;
+  user-select: none;
+  line-height: 0.95;
+}
+
+/* Subtle floating motion */
+@keyframes garda-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-slow { animation: garda-float 7s ease-in-out infinite; }
+
+/* Marquee */
+@keyframes garda-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: garda-marquee 40s linear infinite; }
+
+/* Draw stroke */
+@keyframes garda-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Pulse ring */
+@keyframes garda-pulse {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  80%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring::before,
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-signal-light);
+  animation: garda-pulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+.pulse-ring::after { animation-delay: 1.2s; }
+
+/* Plane trail dotted */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(20, 20, 19, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+/* Scrollbar warm */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink) var(--color-canvas);
+}
+
+/* Util */
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* Focus rings, accessible */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
